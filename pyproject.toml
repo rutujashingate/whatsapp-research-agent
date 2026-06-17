@@ -1,8 +1,11 @@
 [tool.poetry]
 name = "whatsapp-news-agent"
 version = "0.1.0"
-description = "WhatsApp AI and tech news digest agent"
-authors = ["Your Name <you@example.com>"]
+description = "WhatsApp-based AI and tech news agent"
+authors = ["Rutuja Shingate"]
+license = "MIT"
+readme = "README.md"
+keywords = ["fastapi", "whatsapp", "news", "ai", "rss", "postgresql", "redis", "openai", "opensource"]
 
 [tool.poetry.dependencies]
 python = "^3.12"
@@ -24,11 +27,6 @@ pgvector = "^0.2.1"
 
 [tool.poetry.dev-dependencies]
 pytest = "^8.4.0"
-httpx = "^0.26.0"
-
-[tool.poetry.dev-dependencies]
-pytest = "^8.4.0"
-httpx = "^0.26.0"
 
 [build-system]
 requires = ["poetry-core>=1.5.0"]

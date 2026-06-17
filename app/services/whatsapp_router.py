@@ -1,9 +1,5 @@
 from typing import Optional
 
-from app.services.summarizer import summarize_article
-from app.services.whatsapp_sender import send_whatsapp_message
-
-
 COMMANDS = ["summarize", "draft post", "blog", "save", "not relevant", "more like", "less like"]
 
 
