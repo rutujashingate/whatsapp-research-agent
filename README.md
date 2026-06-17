@@ -1,6 +1,12 @@
-# WhatsApp News Agent
+# WhatsApp Research Agent
 
-WhatsApp News Agent is an open source FastAPI application for monitoring news sources, indexing articles, and delivering alerts through WhatsApp.
+<div align="center">
+  <img src="https://img.shields.io/badge/Python-3.12%2B-blue?style=for-the-badge" alt="Python 3.12+" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License MIT" />
+  <img src="https://img.shields.io/badge/Contributions-Welcome-blue?style=for-the-badge" alt="Contributions Welcome" />
+</div>
+
+WhatsApp Research Agent is an open source FastAPI application for monitoring news sources, indexing articles, and delivering alerts through WhatsApp.
 
 ## Features
 
