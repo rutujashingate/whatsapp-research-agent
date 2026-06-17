@@ -1,15 +1,15 @@
-# WhatsApp News Agent
-
 <div align="center">
-  <img src="https://img.shields.io/badge/Python-3.12%2B-blue?style=for-the-badge" alt="Python 3.12+" />
+  <h1>Research Agent</h1>
+  <p>WhatsApp-based AI and tech research agent for alerts, search, and drafting.</p>
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+" />
   <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Cloud API" />
   <img src="https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
+  <img src="https://img.shields.io/badge/MIT-License-34D058?style=for-the-badge" alt="MIT License" />
 </div>
 
-FastAPI backend for a WhatsApp-based AI and tech news agent. The current codebase focuses on ingesting articles, storing them in PostgreSQL, queueing alerts with per-user hourly limits, and exposing simple search, draft, and WhatsApp webhook flows.
+Research Agent is a FastAPI backend for a WhatsApp-based AI and tech research agent. The current codebase focuses on ingesting articles, storing them in PostgreSQL, queueing alerts with per-user hourly limits, and exposing simple search, draft, and WhatsApp webhook flows.
 
 ## What Works Today
 
@@ -22,9 +22,7 @@ FastAPI backend for a WhatsApp-based AI and tech news agent. The current codebas
 - Lightweight LinkedIn and blog draft generation
 - Background task entrypoints for source watching and alert processing
 
-## Implementation Status
-
-The broader product vision is documented in [PLAN.md](PLAN.md). Compared with the current code, the status is:
+## Current Status
 
 | Area | Status | Code reality |
 | --- | --- | --- |
@@ -32,8 +30,8 @@ The broader product vision is documented in [PLAN.md](PLAN.md). Compared with th
 | Tier 2 and Tier 3 coverage | Partial | Tier-specific task shells exist, but related-coverage discovery is not implemented |
 | Hourly cap | Implemented | `app/services/rate_limiter.py` and `app/tasks/process_alert_queue.py` enforce the send limit |
 | On-demand search | Partial | `GET /search/` does keyword lookup in stored articles, but not semantic search or live-source fallback |
-| Story clustering | Planned | The schema exists, but `app/services/story_clusterer.py` currently returns no clusters |
-| Semantic memory | Planned | The schema exists, but `app/services/memory_service.py` is still a stub |
+| Story clustering | Not implemented | The schema exists, but `app/services/story_clusterer.py` currently returns no clusters |
+| Semantic memory | Not implemented | The schema exists, but `app/services/memory_service.py` is still a stub |
 | Writing assistant | Partial | Drafts are rule-based today, not LLM-generated |
 
 ## Architecture
@@ -114,7 +112,7 @@ The current command router supports these text commands:
 - `more like <id>`
 - `less like <id>`
 
-These commands currently return simple canned responses. The selection and search logic for a fully personalized assistant is still on the roadmap.
+These commands currently return simple canned responses. The selection and search logic for a fully personalized assistant is still being built.
 
 ## Background Jobs
 
@@ -134,7 +132,6 @@ That workflow currently runs Tier 1 source watching and alert queue processing. 
 - `app/db/` - SQLAlchemy models and session setup
 - `app/tasks/` - background task entrypoints
 - `tests/` - automated tests
-- `PLAN.md` - product vision and roadmap
 
 ## Testing
 
@@ -142,9 +139,7 @@ That workflow currently runs Tier 1 source watching and alert queue processing. 
 pytest -q
 ```
 
-## Roadmap
-
-The product vision in [PLAN.md](PLAN.md) points toward:
+## Future Work
 
 - Richer Tier 1 source coverage
 - Related coverage discovery from Hacker News, GitHub, Product Hunt, and tech publications
@@ -155,7 +150,7 @@ The product vision in [PLAN.md](PLAN.md) points toward:
 
 ## Contributing
 
-Issues and pull requests are welcome. For larger changes, open an issue first so the direction stays aligned with the roadmap in [PLAN.md](PLAN.md).
+Issues and pull requests are welcome. For larger changes, open an issue first so the direction stays aligned with the overall product direction.
 
 ## License
 

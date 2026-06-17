@@ -9,7 +9,7 @@ from app.routes.drafts import router as drafts_router
 from app.routes.settings import router as settings_router
 from app.routes.users import router as users_router
 
-app = FastAPI(title="WhatsApp News Agent")
+app = FastAPI(title="Research Agent")
 
 app.include_router(health_router)
 app.include_router(whatsapp_router)
