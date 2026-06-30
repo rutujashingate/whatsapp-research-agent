@@ -1,20 +1,23 @@
 import os
-from pydantic import BaseSettings, Field, AnyUrl
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    database_url: AnyUrl = Field(..., env="DATABASE_URL")
-    redis_url: str = Field(..., env="REDIS_URL")
-    openai_api_key: str = Field(None, env="OPENAI_API_KEY")
-    whatsapp_access_token: str = Field(None, env="WHATSAPP_ACCESS_TOKEN")
-    whatsapp_phone_number_id: str = Field(None, env="WHATSAPP_PHONE_NUMBER_ID")
-    whatsapp_verify_token: str = Field(None, env="WHATSAPP_VERIFY_TOKEN")
-    app_base_url: str = Field("http://localhost:8000", env="APP_BASE_URL")
-    default_timezone: str = Field("UTC", env="DEFAULT_TIMEZONE")
+    database_url: str = Field(validation_alias="DATABASE_URL")
+    redis_url: str = Field(validation_alias="REDIS_URL")
+    slack_bot_token: str | None = Field(default=None, validation_alias="SLACK_BOT_TOKEN")
+    slack_signing_secret: str | None = Field(default=None, validation_alias="SLACK_SIGNING_SECRET")
+    slack_app_token: str | None = Field(default=None, validation_alias="SLACK_APP_TOKEN")
+    slack_bot_user_id: str | None = Field(default=None, validation_alias="SLACK_BOT_USER_ID")
+    app_base_url: str = Field(default="http://localhost:8000", validation_alias="APP_BASE_URL")
+    default_timezone: str = Field(default="UTC", validation_alias="DEFAULT_TIMEZONE")
 
-    class Config:
-        env_file = os.getenv("ENV_FILE", ".env")
-        env_file_encoding = "utf-8"
+    model_config = SettingsConfigDict(
+        env_file=os.getenv("ENV_FILE", ".env"),
+        env_file_encoding="utf-8",
+    )
 
 
 settings = Settings()

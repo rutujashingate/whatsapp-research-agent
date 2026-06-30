@@ -1,10 +1,13 @@
-from readability import Document
+from __future__ import annotations
+
+from typing import Optional
+
 import httpx
 
 
-async def fetch_page_text(url: str) -> str | None:
-    async with httpx.AsyncClient(timeout=20) as client:
+async def fetch_public_page(url: str) -> Optional[str]:
+    """Fetch a public page and return raw HTML."""
+    async with httpx.AsyncClient(timeout=20, headers={"User-Agent": "Mozilla/5.0"}) as client:
         response = await client.get(url)
         response.raise_for_status()
-        doc = Document(response.text)
-        return doc.summary()
+        return response.text

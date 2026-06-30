@@ -1,31 +1,29 @@
 from typing import Optional
 
-COMMANDS = ["summarize", "draft post", "blog", "save", "not relevant", "more like", "less like"]
+
+COMMANDS = [
+    "show related",
+    "draft post",
+    "not relevant",
+    "more like",
+    "less like",
+    "summarize",
+    "latest",
+    "blog",
+    "save",
+    "settings",
+]
 
 
-def parse_whatsapp_command(text: str) -> dict[str, Optional[str]]:
-    normalized = text.strip().lower()
+def parse_command(text: str) -> dict[str, Optional[str]]:
+    original = text.strip()
+    normalized = original.lower()
     for command in COMMANDS:
         if normalized.startswith(command):
-            remainder = normalized[len(command):].strip()
+            remainder = original[len(command):].strip()
             return {"command": command, "argument": remainder}
     return {"command": "unknown", "argument": None}
 
 
-async def handle_whatsapp_command(phone_number: str, text: str) -> str:
-    parsed = parse_whatsapp_command(text)
-    if parsed["command"] == "summarize":
-        return "I can summarize that article once the digest is loaded."
-    if parsed["command"] == "draft post":
-        return "I can draft a LinkedIn post once the article is selected."
-    if parsed["command"] == "blog":
-        return "I can draft a short blog once the article is selected."
-    if parsed["command"] == "save":
-        return "Okay, I saved that article for you."
-    if parsed["command"] == "not relevant":
-        return "Got it. I’ll show fewer articles like that."
-    if parsed["command"] == "more like":
-        return "I’ll show more articles like that."
-    if parsed["command"] == "less like":
-        return "I’ll show fewer articles like that."
-    return "I didn’t get that. Try: summarize 1, draft post 2, blog 3, save 4, not relevant 5."
+def parse_whatsapp_command(text: str) -> dict[str, Optional[str]]:
+    return parse_command(text)

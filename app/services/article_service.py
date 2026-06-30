@@ -36,6 +36,8 @@ async def get_or_create_source(session: AsyncSession, source_config: dict) -> So
 
 async def get_article_by_url(session: AsyncSession, url: str) -> Article | None:
     normalized = normalize_url(url)
+    if not normalized:
+        return None
     stmt = select(Article).where(Article.url == normalized)
     result = await session.execute(stmt)
     article = result.scalar_one_or_none()
@@ -73,10 +75,18 @@ async def create_article(session: AsyncSession, source: Source, article_data: di
         company=article_data.get("company"),
         topic=article_data.get("topic"),
         content_hash=article_data.get("content_hash"),
+        embedding=article_data.get("embedding"),
         popularity_score=article_data.get("popularity_score"),
         quality_score=article_data.get("quality_score"),
+        score=article_data.get("score"),
     )
     session.add(article)
     await session.commit()
     await session.refresh(article)
     return article
+
+
+async def get_recent_articles(session: AsyncSession, limit: int = 20) -> list[Article]:
+    stmt = select(Article).order_by(Article.published_at.desc().nullslast(), Article.detected_at.desc()).limit(limit)
+    result = await session.execute(stmt)
+    return result.scalars().all()

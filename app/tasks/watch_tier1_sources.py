@@ -1,21 +1,22 @@
-from datetime import datetime
+from datetime import timedelta
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import User
 from app.services.alert_queue import enqueue_article
-from app.services.article_service import get_or_create_source, get_article_by_url, create_article
+from app.services.article_processor import process_article_candidate
+from app.services.article_service import create_article, get_article_by_url, get_or_create_source
 from app.services.deduper import dedupe_articles
-from app.services.source_fetcher import SOURCE_CONFIG, fetch_articles_from_sources
+from app.services.source_fetcher import HACKATHON_SOURCE_KINDS, fetch_articles_from_sources, get_allowed_sources
 
 
 async def run_tier1_watch(session: AsyncSession):
     """Watch Tier 1 sources and enqueue new articles."""
-    candidates = await fetch_articles_from_sources()
+    candidates = await fetch_articles_from_sources(tier=1, exclude_source_kinds=HACKATHON_SOURCE_KINDS)
     unique_articles = dedupe_articles(candidates)
 
-    tier1_sources = [source for source in SOURCE_CONFIG if source.get("tier") == 1 and source.get("enabled")]
+    tier1_sources = get_allowed_sources(tier=1, exclude_source_kinds=HACKATHON_SOURCE_KINDS)
     for source_config in tier1_sources:
         await get_or_create_source(session, source_config)
 
@@ -33,14 +34,19 @@ async def run_tier1_watch(session: AsyncSession):
         if existing_article:
             continue
 
-        article = await create_article(session, source, article_data)
+        processed_article = await process_article_candidate(article_data, source_config, enrich_content=False)
+        if not processed_article:
+            continue
+
+        article = await create_article(session, source, processed_article)
 
         for user in users:
             await enqueue_article(
                 session=session,
                 user_id=user.id,
                 article_id=article.id,
-                score=source.priority,
+                score=processed_article.get("score", source.priority),
                 priority_level=source.tier,
                 reason="tier1_new_article",
+                expires_at=article.created_at + timedelta(hours=24),
             )

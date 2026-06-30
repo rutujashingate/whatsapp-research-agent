@@ -1,17 +1,18 @@
 [tool.poetry]
-name = "whatsapp-news-agent"
+name = "research-agent"
 version = "0.1.0"
-description = "WhatsApp-based AI and tech news agent"
+description = "Slack-first Hermes-powered AI and tech research agent"
 authors = ["Rutuja Shingate"]
 license = "MIT"
 readme = "README.md"
-keywords = ["fastapi", "whatsapp", "news", "ai", "rss", "postgresql", "redis", "openai", "opensource"]
+keywords = ["fastapi", "slack", "hermes", "news", "ai", "rss", "postgresql", "redis", "opensource"]
 
 [tool.poetry.dependencies]
 python = "^3.12"
 fastapi = "^0.105.0"
 uvicorn = {extras = ["standard"], version = "^0.24.0"}
 pydantic = "^2.10.0"
+pydantic-settings = "^2.6.1"
 sqlalchemy = "^2.0.40"
 alembic = "^1.11.0"
 asyncpg = "^0.28.0"
@@ -20,7 +21,6 @@ feedparser = "^6.0.0"
 beautifulsoup4 = "^4.13.0"
 readability-lxml = "^0.8.1"
 python-dotenv = "^1.0.0"
-openai = "^1.0.0"
 redis = "^5.0.0"
 celery = "^5.4.0"
 pgvector = "^0.2.1"
